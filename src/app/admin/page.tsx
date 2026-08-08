@@ -127,7 +127,8 @@ export default function AdminDashboard() {
             placeholder="Search by name, phone, product, wilaya..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-sm focus:border-black focus:outline-none focus:ring-1 focus:ring-black sm:max-w-md"
+            className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-base focus:border-black focus:outline-none focus:ring-1 focus:ring-black sm:max-w-md sm:text-sm"
+            inputMode="search"
           />
         </div>
 

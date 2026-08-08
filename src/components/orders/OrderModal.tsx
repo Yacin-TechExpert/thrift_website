@@ -153,7 +153,7 @@ export default function OrderModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="fixed left-1/2 top-1/2 z-[101] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
+            className="fixed left-1/2 top-1/2 z-[101] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
           >
             {success ? (
               <div className="py-8 text-center">
@@ -231,8 +231,9 @@ export default function OrderModal() {
                       required
                       value={form.customerName}
                       onChange={(e) => setForm({ ...form, customerName: e.target.value })}
-                      className="w-full rounded-lg border border-zinc-300 px-4 py-2.5 text-sm transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black"
+                      className="w-full rounded-lg border border-zinc-300 px-4 py-3 text-base transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black sm:py-2.5 sm:text-sm"
                       placeholder="Your full name"
+                      inputMode="text"
                     />
                   </div>
 
@@ -246,8 +247,9 @@ export default function OrderModal() {
                       required
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      className="w-full rounded-lg border border-zinc-300 px-4 py-2.5 text-sm transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black"
+                      className="w-full rounded-lg border border-zinc-300 px-4 py-3 text-base transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black sm:py-2.5 sm:text-sm"
                       placeholder="05XX XX XX XX"
+                      inputMode="tel"
                     />
                   </div>
 
@@ -260,7 +262,7 @@ export default function OrderModal() {
                       required
                       value={form.wilaya}
                       onChange={(e) => setForm({ ...form, wilaya: e.target.value })}
-                      className="w-full rounded-lg border border-zinc-300 px-4 py-2.5 text-sm transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black"
+                      className="w-full rounded-lg border border-zinc-300 px-4 py-3 text-base transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black sm:py-2.5 sm:text-sm"
                     >
                       {WILAYAS.map((w) => (
                         <option key={w.value} value={w.value}>{w.label}</option>
@@ -313,7 +315,7 @@ export default function OrderModal() {
                       rows={3}
                       value={form.deliveryLocation}
                       onChange={(e) => setForm({ ...form, deliveryLocation: e.target.value })}
-                      className="w-full resize-none rounded-lg border border-zinc-300 px-4 py-2.5 text-sm transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black"
+                      className="w-full resize-none rounded-lg border border-zinc-300 px-4 py-3 text-base transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black sm:py-2.5 sm:text-sm"
                       placeholder="Describe the exact place to receive your item (neighborhood, street, landmark...)"
                     />
                   </div>
@@ -325,7 +327,7 @@ export default function OrderModal() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex w-full items-center justify-center gap-2 rounded-full bg-black py-3.5 text-xs font-semibold uppercase tracking-widest text-white transition-all hover:bg-zinc-800 disabled:opacity-60"
+                    className="sticky bottom-0 flex w-full items-center justify-center gap-2 rounded-full bg-black py-4 text-sm font-semibold uppercase tracking-widest text-white transition-all hover:bg-zinc-800 disabled:opacity-60 sm:py-3.5 sm:text-xs"
                   >
                     {loading ? <LoadingSpinner size="sm" /> : "Confirm Order"}
                   </button>
