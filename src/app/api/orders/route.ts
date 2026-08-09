@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { customerName, phone, wilaya, deliveryLocation, deliveryType, productId, productName, productPrice, shippingCost, totalPrice } = body;
 
-    if (!customerName || !phone || !wilaya || !deliveryLocation || !deliveryType || !productId || !productName) {
+    if (!customerName || !phone || !wilaya || !deliveryType || !productId || !productName) {
       return NextResponse.json(
         { error: "Missing required fields" },
         { status: 400 }
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
       customerName,
       phone,
       wilaya,
-      deliveryLocation,
+      deliveryLocation: deliveryLocation || "",
       deliveryType,
       productId,
       productName,

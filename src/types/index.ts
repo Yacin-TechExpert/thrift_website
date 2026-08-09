@@ -14,7 +14,7 @@ export interface Order {
   customerName: string;
   phone: string;
   wilaya: string;
-  deliveryLocation: string;
+  deliveryLocation?: string;
   deliveryType?: "home" | "bureau";
   productId: string;
   productName: string;
@@ -30,6 +30,6 @@ export interface OrderFormData {
   customerName: string;
   phone: string;
   wilaya: string;
-  deliveryLocation: string;
+  deliveryLocation?: string;
   deliveryType: "home" | "bureau";
 }

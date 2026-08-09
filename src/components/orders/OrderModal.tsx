@@ -78,19 +78,16 @@ export default function OrderModal() {
     customerName: "",
     phone: "",
     wilaya: "",
-    deliveryLocation: "",
     deliveryType: "home" as "home" | "bureau",
   });
 
   const resetForm = () => {
-    setForm({ customerName: "", phone: "", wilaya: "", deliveryLocation: "", deliveryType: "home" });
+    setForm({ customerName: "", phone: "", wilaya: "", deliveryType: "home" });
     setSuccess(false);
     setError("");
   };
 
-  const isFreeDelivery = form.wilaya === "Annaba" &&
-    (form.deliveryLocation.toLowerCase().includes("les allemends") ||
-     form.deliveryLocation.toLowerCase().includes("centre ville"));
+  const isFreeDelivery = false;
 
   const shippingRate = getShippingRate(form.wilaya);
   const shippingCost = isFreeDelivery
@@ -136,6 +133,7 @@ export default function OrderModal() {
           productPrice: selectedProduct.price,
           shippingCost,
           totalPrice,
+          deliveryLocation: "",
         }),
       });
 
@@ -317,21 +315,6 @@ export default function OrderModal() {
                             <span className="text-sm">Bureau Pickup</span>
                           </label>
                         </div>
-                      </div>
-
-                      <div>
-                        <label htmlFor="deliveryLocation" className="mb-1 block text-xs font-medium uppercase tracking-wider text-zinc-600">
-                          Delivery Location
-                        </label>
-                        <textarea
-                          id="deliveryLocation"
-                          required
-                          rows={3}
-                          value={form.deliveryLocation}
-                          onChange={(e) => setForm({ ...form, deliveryLocation: e.target.value })}
-                          className="w-full resize-none rounded-lg border border-zinc-300 px-4 py-3 text-base transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black sm:py-2.5 sm:text-sm"
-                          placeholder="Describe the exact place to receive your item (neighborhood, street, landmark...)"
-                        />
                       </div>
 
                       {error && (

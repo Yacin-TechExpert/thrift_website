@@ -86,8 +86,7 @@ export default function AdminDashboard() {
       (order.customerName?.toLowerCase() || "").includes(q) ||
       (order.phone || "").includes(q) ||
       (order.productName?.toLowerCase() || "").includes(q) ||
-      (order.wilaya?.toLowerCase() || "").includes(q) ||
-      (order.deliveryLocation?.toLowerCase() || "").includes(q)
+      (order.wilaya?.toLowerCase() || "").includes(q)
     );
   });
 
@@ -167,10 +166,6 @@ export default function AdminDashboard() {
                     <div>
                       <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Wilaya</p>
                       <p className="font-medium">{order.wilaya}</p>
-                    </div>
-                    <div className="sm:col-span-2 lg:col-span-3">
-                      <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Delivery Place</p>
-                      <p className="text-sm text-zinc-700">{order.deliveryLocation}</p>
                     </div>
                     <div>
                       <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Product</p>
