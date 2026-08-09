@@ -109,24 +109,12 @@ export default function OrderModal() {
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
-      document.body.style.position = 'fixed';
-      document.body.style.width = '100%';
-      document.body.style.touchAction = 'none';
-      document.documentElement.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
-      document.body.style.position = '';
-      document.body.style.width = '';
-      document.body.style.touchAction = '';
-      document.documentElement.style.overflow = '';
     }
 
     return () => {
       document.body.style.overflow = '';
-      document.body.style.position = '';
-      document.body.style.width = '';
-      document.body.style.touchAction = '';
-      document.documentElement.style.overflow = '';
     };
   }, [isOpen]);
 
@@ -170,7 +158,7 @@ export default function OrderModal() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm touch-none"
             onClick={handleClose}
           />
           <motion.div
@@ -178,7 +166,7 @@ export default function OrderModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="fixed left-1/2 top-1/2 z-[101] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 max-h-[90vh] flex flex-col rounded-2xl bg-white shadow-2xl touch-auto"
+            className="fixed left-1/2 top-1/2 z-[101] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 max-h-[90vh] flex flex-col rounded-2xl bg-white shadow-2xl"
           >
             {success ? (
               <div className="flex flex-col p-6 text-center">
@@ -197,7 +185,7 @@ export default function OrderModal() {
             ) : (
               <>
                 <div className="flex flex-1 flex-col overflow-hidden">
-                  <div className="flex-1 overflow-y-auto p-6 touch-auto overscroll-contain">
+                  <div className="flex-1 overflow-y-auto overflow-x-hidden p-6 touch-auto">
                     <div className="mb-6 flex items-start justify-between">
                       <div>
                         <p className="text-xs uppercase tracking-widest text-zinc-500">Ordering</p>
