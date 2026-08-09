@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, FormEvent, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useOrderModal } from "@/components/providers/OrderModalProvider";
 import { formatPrice } from "@/lib/format";
@@ -105,6 +105,25 @@ export default function OrderModal() {
     setTimeout(resetForm, 300);
   };
 
+  // Prevent body scroll when modal is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.width = '100%';
+    } else {
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.width = '';
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.width = '';
+    };
+  }, [isOpen]);
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!selectedProduct) return;
@@ -153,10 +172,10 @@ export default function OrderModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="fixed left-1/2 top-1/2 z-[101] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
+            className="fixed left-1/2 top-1/2 z-[101] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 max-h-[90vh] flex flex-col rounded-2xl bg-white shadow-2xl"
           >
             {success ? (
-              <div className="py-8 text-center">
+              <div className="flex flex-col p-6 text-center">
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
@@ -171,167 +190,173 @@ export default function OrderModal() {
               </div>
             ) : (
               <>
-                <div className="mb-6 flex items-start justify-between">
-                  <div>
-                    <p className="text-xs uppercase tracking-widest text-zinc-500">Ordering</p>
-                    <h3 className="font-display text-lg font-bold uppercase">{selectedProduct.name}</h3>
-                    <p className="text-sm text-zinc-600">{formatPrice(selectedProduct.price)} DZD</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleClose}
-                    className="rounded-full p-1 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700"
-                    aria-label="Close"
-                  >
-                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </button>
-                </div>
-
-                {/* Price Breakdown */}
-                <div className="mb-6 rounded-lg bg-zinc-50 p-4">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-zinc-600">Product Price</span>
-                    <span className="font-medium">{formatPrice(selectedProduct.price)} DZD</span>
-                  </div>
-                  {form.wilaya && (
-                    <>
-                      <div className="mt-2 flex justify-between text-sm">
-                        <span className="text-zinc-600">Shipping ({form.deliveryType === 'home' ? 'Home' : 'Bureau'})</span>
-                        <span className="font-medium">
-                          {isFreeDelivery ? (
-                            <span className="text-green-600">FREE</span>
-                          ) : (
-                            formatPrice(shippingCost) + " DZD"
-                          )}
-                        </span>
+                <div className="flex flex-1 flex-col overflow-hidden">
+                  <div className="flex-1 overflow-y-auto p-6">
+                    <div className="mb-6 flex items-start justify-between">
+                      <div>
+                        <p className="text-xs uppercase tracking-widest text-zinc-500">Ordering</p>
+                        <h3 className="font-display text-lg font-bold uppercase">{selectedProduct.name}</h3>
+                        <p className="text-sm text-zinc-600">{formatPrice(selectedProduct.price)} DZD</p>
                       </div>
-                      {shippingRate && !isFreeDelivery && (
-                        <p className="mt-1 text-xs text-zinc-500">
-                          Delivery: {shippingRate.delay}
-                        </p>
+                      <button
+                        type="button"
+                        onClick={handleClose}
+                        className="rounded-full p-1 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700"
+                        aria-label="Close"
+                      >
+                        <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div className="mb-6 rounded-lg bg-zinc-50 p-4">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-zinc-600">Product Price</span>
+                        <span className="font-medium">{formatPrice(selectedProduct.price)} DZD</span>
+                      </div>
+                      {form.wilaya && (
+                        <>
+                          <div className="mt-2 flex justify-between text-sm">
+                            <span className="text-zinc-600">Shipping ({form.deliveryType === 'home' ? 'Home' : 'Bureau'})</span>
+                            <span className="font-medium">
+                              {isFreeDelivery ? (
+                                <span className="text-green-600">FREE</span>
+                              ) : (
+                                formatPrice(shippingCost) + " DZD"
+                              )}
+                            </span>
+                          </div>
+                          {shippingRate && !isFreeDelivery && (
+                            <p className="mt-1 text-xs text-zinc-500">
+                              Delivery: {shippingRate.delay}
+                            </p>
+                          )}
+                        </>
                       )}
-                    </>
-                  )}
-                  <div className="mt-3 flex justify-between border-t border-zinc-200 pt-3">
-                    <span className="font-semibold text-zinc-900">Total</span>
-                    <span className="font-bold text-lg text-zinc-900">{formatPrice(totalPrice)} DZD</span>
+                      <div className="mt-3 flex justify-between border-t border-zinc-200 pt-3">
+                        <span className="font-semibold text-zinc-900">Total</span>
+                        <span className="font-bold text-lg text-zinc-900">{formatPrice(totalPrice)} DZD</span>
+                      </div>
+                    </div>
+
+                    <form id="order-form" onSubmit={handleSubmit} className="space-y-4 pb-24">
+                      <div>
+                        <label htmlFor="customerName" className="mb-1 block text-xs font-medium uppercase tracking-wider text-zinc-600">
+                          Full Name
+                        </label>
+                        <input
+                          id="customerName"
+                          type="text"
+                          required
+                          value={form.customerName}
+                          onChange={(e) => setForm({ ...form, customerName: e.target.value })}
+                          className="w-full rounded-lg border border-zinc-300 px-4 py-3 text-base transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black sm:py-2.5 sm:text-sm"
+                          placeholder="Your full name"
+                          inputMode="text"
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="phone" className="mb-1 block text-xs font-medium uppercase tracking-wider text-zinc-600">
+                          Phone Number
+                        </label>
+                        <input
+                          id="phone"
+                          type="tel"
+                          required
+                          value={form.phone}
+                          onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                          className="w-full rounded-lg border border-zinc-300 px-4 py-3 text-base transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black sm:py-2.5 sm:text-sm"
+                          placeholder="05XX XX XX XX"
+                          inputMode="tel"
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="wilaya" className="mb-1 block text-xs font-medium uppercase tracking-wider text-zinc-600">
+                          Wilaya
+                        </label>
+                        <select
+                          id="wilaya"
+                          required
+                          value={form.wilaya}
+                          onChange={(e) => setForm({ ...form, wilaya: e.target.value })}
+                          className="w-full rounded-lg border border-zinc-300 px-4 py-3 text-base transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black sm:py-2.5 sm:text-sm"
+                        >
+                          {WILAYAS.map((w) => (
+                            <option key={w.value} value={w.value}>{w.label}</option>
+                          ))}
+                        </select>
+                        <p className="mt-1.5 text-xs text-green-700">
+                          Delivery available to all wilayas
+                        </p>
+                      </div>
+
+                      <div>
+                        <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-zinc-600">
+                          Delivery Type
+                        </label>
+                        <div className="flex gap-4">
+                          <label className="flex flex-1 cursor-pointer items-center gap-2 rounded-lg border border-zinc-300 bg-white p-3 transition-colors has-[:checked]:border-black has-[:checked]:bg-zinc-50">
+                            <input
+                              type="radio"
+                              name="deliveryType"
+                              value="home"
+                              checked={form.deliveryType === "home"}
+                              onChange={(e) => setForm({ ...form, deliveryType: e.target.value as "home" | "bureau" })}
+                              className="hidden"
+                            />
+                            <div className={`h-4 w-4 rounded-full border-2 ${form.deliveryType === "home" ? "border-black bg-black" : "border-zinc-300"}`} />
+                            <span className="text-sm">Home Delivery</span>
+                          </label>
+                          <label className="flex flex-1 cursor-pointer items-center gap-2 rounded-lg border border-zinc-300 bg-white p-3 transition-colors has-[:checked]:border-black has-[:checked]:bg-zinc-50">
+                            <input
+                              type="radio"
+                              name="deliveryType"
+                              value="bureau"
+                              checked={form.deliveryType === "bureau"}
+                              onChange={(e) => setForm({ ...form, deliveryType: e.target.value as "home" | "bureau" })}
+                              className="hidden"
+                            />
+                            <div className={`h-4 w-4 rounded-full border-2 ${form.deliveryType === "bureau" ? "border-black bg-black" : "border-zinc-300"}`} />
+                            <span className="text-sm">Bureau Pickup</span>
+                          </label>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label htmlFor="deliveryLocation" className="mb-1 block text-xs font-medium uppercase tracking-wider text-zinc-600">
+                          Delivery Location
+                        </label>
+                        <textarea
+                          id="deliveryLocation"
+                          required
+                          rows={3}
+                          value={form.deliveryLocation}
+                          onChange={(e) => setForm({ ...form, deliveryLocation: e.target.value })}
+                          className="w-full resize-none rounded-lg border border-zinc-300 px-4 py-3 text-base transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black sm:py-2.5 sm:text-sm"
+                          placeholder="Describe the exact place to receive your item (neighborhood, street, landmark...)"
+                        />
+                      </div>
+
+                      {error && (
+                        <p className="text-sm text-red-600">{error}</p>
+                      )}
+                    </form>
                   </div>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div>
-                    <label htmlFor="customerName" className="mb-1 block text-xs font-medium uppercase tracking-wider text-zinc-600">
-                      Full Name
-                    </label>
-                    <input
-                      id="customerName"
-                      type="text"
-                      required
-                      value={form.customerName}
-                      onChange={(e) => setForm({ ...form, customerName: e.target.value })}
-                      className="w-full rounded-lg border border-zinc-300 px-4 py-3 text-base transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black sm:py-2.5 sm:text-sm"
-                      placeholder="Your full name"
-                      inputMode="text"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="phone" className="mb-1 block text-xs font-medium uppercase tracking-wider text-zinc-600">
-                      Phone Number
-                    </label>
-                    <input
-                      id="phone"
-                      type="tel"
-                      required
-                      value={form.phone}
-                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      className="w-full rounded-lg border border-zinc-300 px-4 py-3 text-base transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black sm:py-2.5 sm:text-sm"
-                      placeholder="05XX XX XX XX"
-                      inputMode="tel"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="wilaya" className="mb-1 block text-xs font-medium uppercase tracking-wider text-zinc-600">
-                      Wilaya
-                    </label>
-                    <select
-                      id="wilaya"
-                      required
-                      value={form.wilaya}
-                      onChange={(e) => setForm({ ...form, wilaya: e.target.value })}
-                      className="w-full rounded-lg border border-zinc-300 px-4 py-3 text-base transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black sm:py-2.5 sm:text-sm"
-                    >
-                      {WILAYAS.map((w) => (
-                        <option key={w.value} value={w.value}>{w.label}</option>
-                      ))}
-                    </select>
-                    <p className="mt-1.5 text-xs text-green-700">
-                      Delivery available to all wilayas
-                    </p>
-                  </div>
-
-                  <div>
-                    <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-zinc-600">
-                      Delivery Type
-                    </label>
-                    <div className="flex gap-4">
-                      <label className="flex flex-1 cursor-pointer items-center gap-2 rounded-lg border border-zinc-300 bg-white p-3 transition-colors has-[:checked]:border-black has-[:checked]:bg-zinc-50">
-                        <input
-                          type="radio"
-                          name="deliveryType"
-                          value="home"
-                          checked={form.deliveryType === "home"}
-                          onChange={(e) => setForm({ ...form, deliveryType: e.target.value as "home" | "bureau" })}
-                          className="hidden"
-                        />
-                        <div className={`h-4 w-4 rounded-full border-2 ${form.deliveryType === "home" ? "border-black bg-black" : "border-zinc-300"}`} />
-                        <span className="text-sm">Home Delivery</span>
-                      </label>
-                      <label className="flex flex-1 cursor-pointer items-center gap-2 rounded-lg border border-zinc-300 bg-white p-3 transition-colors has-[:checked]:border-black has-[:checked]:bg-zinc-50">
-                        <input
-                          type="radio"
-                          name="deliveryType"
-                          value="bureau"
-                          checked={form.deliveryType === "bureau"}
-                          onChange={(e) => setForm({ ...form, deliveryType: e.target.value as "home" | "bureau" })}
-                          className="hidden"
-                        />
-                        <div className={`h-4 w-4 rounded-full border-2 ${form.deliveryType === "bureau" ? "border-black bg-black" : "border-zinc-300"}`} />
-                        <span className="text-sm">Bureau Pickup</span>
-                      </label>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="deliveryLocation" className="mb-1 block text-xs font-medium uppercase tracking-wider text-zinc-600">
-                      Delivery Location
-                    </label>
-                    <textarea
-                      id="deliveryLocation"
-                      required
-                      rows={3}
-                      value={form.deliveryLocation}
-                      onChange={(e) => setForm({ ...form, deliveryLocation: e.target.value })}
-                      className="w-full resize-none rounded-lg border border-zinc-300 px-4 py-3 text-base transition-colors focus:border-black focus:outline-none focus:ring-1 focus:ring-black sm:py-2.5 sm:text-sm"
-                      placeholder="Describe the exact place to receive your item (neighborhood, street, landmark...)"
-                    />
-                  </div>
-
-                  {error && (
-                    <p className="text-sm text-red-600">{error}</p>
-                  )}
-
+                <div className="p-6 pt-0">
                   <button
                     type="submit"
+                    form="order-form"
                     disabled={loading}
-                    className="sticky bottom-0 flex w-full items-center justify-center gap-2 rounded-full bg-black py-4 text-sm font-semibold uppercase tracking-widest text-white transition-all hover:bg-zinc-800 disabled:opacity-60 sm:py-3.5 sm:text-xs"
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-black py-4 text-sm font-semibold uppercase tracking-widest text-white transition-all hover:bg-zinc-800 disabled:opacity-60 sm:py-3.5 sm:text-xs"
                   >
                     {loading ? <LoadingSpinner size="sm" /> : "Confirm Order"}
                   </button>
-                </form>
+                </div>
               </>
             )}
           </motion.div>
